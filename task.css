@@ -1,0 +1,217 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #263746;
+    background: #ffffff;
+}
+
+h1 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    color: #df5267;
+}
+
+
+input[type="radio"] {
+    display: none;
+}
+
+
+.page {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+.filters {
+    grid-column: 2;
+    grid-row: 1;
+    background: #f3f3f3;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.filters h3 {
+    text-align: center;
+    font-size: 18px;
+}
+
+.filters input[type="range"] {
+    width: 100%;
+}
+
+.filters p {
+    text-align: center;
+    font-size: 13px;
+}
+
+.filters label {
+    display: block;
+    text-align: center;
+    background: #e1e6e8;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+.recipes {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.recipe {
+    display: flex;
+    flex-direction: column;
+    background: #f5f5f5;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.recipe img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+    margin: 0 auto;
+}
+
+.description {
+    padding: 10px;
+    flex-grow: 1;
+}
+
+.description p {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+.calories {
+    border-top: 1px solid #dddddd;
+    padding: 10px;
+    margin: 0;
+    font-size: 13px;
+}
+
+#cake:checked ~ .page .recipe:not(.cake),
+#roll:checked ~ .page .recipe:not(.roll),
+#pie:checked ~ .page .recipe:not(.pie),
+#pastry:checked ~ .page .recipe:not(.pastry) {
+    display: none;
+}
+
+#cake:checked ~ .page label[for="cake"],
+#roll:checked ~ .page label[for="roll"],
+#pie:checked ~ .page label[for="pie"],
+#pastry:checked ~ .page label[for="pastry"] {
+    background: #df5267;
+    color: white;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    font-size: 13px;
+}
+
+
+@media (min-width: 730px) and (max-width: 1200px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .page {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .filters {
+        order: 1;
+    }
+
+    .filters label {
+        display: inline-block;
+        width: 32%;
+    }
+
+    .recipes {
+        order: 2;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    footer {
+        font-size: 12px;
+    }
+}
+
+
+@media (min-width: 375px) and (max-width: 729px) {
+
+    .filters h3,
+    .filters input[type="range"],
+    .filters p {
+    display: none;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .page {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .filters {
+        order: 1;
+    }
+
+    .filters label {
+        display: inline-block;
+        width: 48%;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .recipes {
+        order: 2;
+        grid-template-columns: 1fr;
+    }
+
+    .recipe img {
+        height: 250px;
+    }
+
+    footer {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+}
